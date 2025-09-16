@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الوهم الذكي</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: monospace;
+      font-size: 16px;
+      padding: 20px;
+    }
+    .money {
+      font-weight: bold;
+    }
+    .admin-panel {
+      background-color: #111;
+      padding: 20px;
+      border: 1px solid #444;
+    }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+    const content = document.getElementById("content");
+    let counter = 0;
+
+    if (mode === "admin") {
+      content.innerHTML = `
+        <div class="admin-panel">
+          <h2 style="color:lime">لوحة التحكم</h2>
+          <p>مرحباً أحمد، هذه واجهتك الخاصة لمراقبة الوهم.</p>
+          <p>يمكنك تعديل السيناريو لاحقاً أو إدخال أوامر جديدة.</p>
+        </div>
+      `;
+    } else {
+      function generateFakeCode() {
+        const line = document.createElement("div");
+        line.textContent = "تشغيل العملية... " + Math.random().toString(36).substring(2, 10);
+        content.appendChild(line);
+        content.scrollTop = content.scrollHeight;
+      }
+
+      function generateMoneyLine() {
+        const amounts = [3000, 5000, 2700, 100000, 12000, 8500, 4300, 7600, 9999, 15000];
+        const amount = amounts[Math.floor(Math.random() * amounts.length)];
+        const line = document.createElement("div");
+        line.className = "money";
+        line.textContent = `$${amount}`;
+
+        counter++;
+        if (counter % 10 === 0) {
+          line.style.color = "red";
+        } else {
+          line.style.color = "green";
+        }
+
+        content.appendChild(line);
+        content.scrollTop = content.scrollHeight;
+      }
+
+      setInterval(generateFakeCode, 1000);
+      setInterval(generateMoneyLine, 30000);
+    }
+  </script>
+</body>
+</html>
